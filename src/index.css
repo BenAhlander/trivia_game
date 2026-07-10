@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cat-color: #ff2e93;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #1a0b3d 0%, #3b1578 100%) fixed;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* §4.5 — visible focus rings everywhere. */
+:focus-visible {
+  outline: 3px solid #00e5ff;
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* §4.1 — slow-drifting blurred blobs behind everything. */
+.blob {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Golden question shimmer sweep (§4.3). */
+.golden-shimmer {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 244, 180, 0.55) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+}
+
+/* Frenzy animated rainbow background layer (§3.7). */
+.frenzy-bg {
+  background: linear-gradient(
+    120deg,
+    #ff2e93,
+    #ff9f1c,
+    #7cff4a,
+    #00e5ff,
+    #b14cff,
+    #ff2e93
+  );
+  background-size: 300% 300%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wobble,
+  .animate-drift,
+  .animate-heartbeat,
+  .animate-pulse-soft,
+  .animate-shimmer,
+  .animate-frenzy-bg {
+    animation: none !important;
+  }
+}
+
+.reduce-motion .animate-wobble,
+.reduce-motion .animate-drift,
+.reduce-motion .animate-heartbeat,
+.reduce-motion .animate-pulse-soft,
+.reduce-motion .animate-shimmer,
+.reduce-motion .animate-frenzy-bg {
+  animation: none !important;
+}
